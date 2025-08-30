@@ -1,0 +1,15 @@
+services:
+  localstack:
+    image: localstack/localstack:${CUSTOM_LOCALSTACK_DOCKER_IMAGE_TAG:-latest}
+    ports:
+      - ${CUSTOM_LOCALSTACK_HOST_GATEWAY_PORT:-4566}:4566
+      - ${CUSTOM_LOCALSTACK_HOST_EXTERNAL_SERVICES_PORT_RANGE:-4510-4559}:4510-4559
+    environment:
+      - TZ=Asia/Tokyo
+      - DEBUG=${DEBUG:-0}
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  localstack-data:
